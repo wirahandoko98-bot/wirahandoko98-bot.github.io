@@ -4,32 +4,138 @@
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial;background:#f3f6fb;color:#15243a}.layout{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:#081426;color:#e5efff;padding:22px 15px}.brand{font-weight:850;font-size:19px;margin:5px 8px 28px}.brand span{color:#38bdf8}.side button{display:block;width:100%;text-align:left;background:transparent;color:#dbeafe;border:0;border-radius:9px;padding:13px;margin:3px 0;cursor:pointer}.side button.active,.side button:hover{background:#183858}.main{min-width:0}.top{height:66px;background:white;border-bottom:1px solid #e2e8f0;padding:0 26px;display:flex;align-items:center;justify-content:space-between}.content{padding:28px;max-width:1200px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.head h1{margin:0;font-size:27px}.muted{color:#64748b}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:750;cursor:pointer}.primary{background:#2563eb;color:white}.light{background:#eaf1fa;color:#1e3a5f}.danger{background:#fee2e2;color:#991b1b}.notice{padding:13px 15px;border:1px solid #fed7aa;background:#fff7ed;color:#9a3412;border-radius:10px;margin-bottom:20px;font-size:13px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel,.info{background:white;border:1px solid #e2e8f0;border-radius:13px}.stat{padding:17px}.stat strong{display:block;font-size:30px;margin:8px 0}.stat small{color:#64748b}.panel{overflow:hidden;margin-bottom:20px}.panelhead{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panelhead h2{font-size:16px;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input,.tools select,.field input,.field select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #edf1f6;font-size:13px}th{color:#64748b;background:#fafcff}.tablewrap{overflow:auto}.empty{text-align:center;color:#64748b;padding:25px}.status{padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}.Baru{background:#dbeafe;color:#1d4ed8}.Dikerjakan{background:#fef3c7;color:#92400e}.Selesai{background:#dcfce7;color:#166534}.view{display:none}.view.active{display:block}.modalbg{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}.modal{background:white;border-radius:15px;padding:22px;width:min(480px,100%)}.field{display:grid;gap:6px;margin:12px 0}.field input,.field select{width:100%}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.login{position:fixed;inset:0;background:linear-gradient(140deg,#081426,#164a7c);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.loginbox{background:white;border-radius:17px;padding:25px;width:min(400px,100%)}.loginbox input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px}.loginbox .btn{width:100%;margin-top:12px}.warn{font-size:12px;background:#fff7ed;color:#9a3412;padding:10px;border-radius:8px;margin:15px 0}.info{padding:20px}.info h3{margin-top:0}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.side{padding:10px;position:sticky;top:0;z-index:2}.brand{margin:4px 7px 10px}.nav{display:flex;overflow:auto}.side button{white-space:nowrap;width:auto;padding:9px 11px}.top{height:55px;padding:0 16px}.content{padding:18px 13px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.head{align-items:flex-start;flex-direction:column}.head h1{font-size:23px}.stat{padding:12px}.stat strong{font-size:25px}}
 </style></head><body>
-<div class="login" id="login"><div class="loginbox"><div class="brand" style="background:#081426;color:white;padding:14px;border-radius:9px;margin:0 0 18px">WIRA <span>AI</span> COMPANY</div><h2>Dashboard Admin</h2><p class="muted">Masuk ke pratinjau panel pengelolaan.</p><div class="warn"><b>Mode demonstrasi:</b> login ini bukan keamanan sungguhan. Data hanya tersimpan di browser perangkat ini. Jangan masukkan data pelanggan nyata atau password penting.</div><label>Nama admin</label><input id="adminInput" value="Admin"><button class="btn primary" id="enter" style="width:100%">Masuk ke pratinjau</button></div></div>
+<div class="login" id="login"><div class="loginbox"><div class="brand" style="background:#081426;color:white;padding:14px;border-radius:9px;margin:0 0 18px">WIRA <span>AI</span> COMPANY</div><h2>Login Admin</h2><p class="muted">Masuk menggunakan akun admin Supabase.</p><div class="warn"><b>Setup diperlukan:</b> isi URL dan publishable key Supabase pada bagian konfigurasi di kode ini. Buat akun admin melalui Supabase Authentication, lalu daftarkan UUID-nya di tabel admin_users.</div><label>Email admin</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@email.com"><div style="height:10px"></div><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password akun admin"><button class="btn primary" id="enter" style="width:100%">Login</button><p id="loginError" style="color:#b91c1c;font-size:13px"></p></div></div>
 <div class="layout"><aside class="side"><div class="brand">WIRA <span>AI</span> COMPANY</div><nav class="nav"><button class="active" data-view="overview">▦ Ringkasan</button><button data-view="orders">▣ Pesanan</button><button data-view="customers">♙ Pelanggan</button><button data-view="transactions">◈ Transaksi</button></nav></aside>
 <main class="main"><div class="top"><b id="title">Ringkasan</b><span id="who">Admin　●</span></div><div class="content">
-<div class="notice"><b>Catatan teknis:</b> Ini prototipe antarmuka untuk dicoba. GitHub Pages tidak menyediakan backend, autentikasi aman, atau database. Data demo disimpan lokal di browser ini dan tidak tersinkron ke perangkat lain.</div>
-<section class="view active" id="overview"><div class="head"><div><h1>Ringkasan</h1><span class="muted">Selamat datang di panel Wira Ai Company.</span></div><button class="btn primary" id="addTop">＋ Tambah pesanan</button></div><div class="stats"><div class="stat">Total pesanan<strong id="total">0</strong><small>Semua pesanan demo</small></div><div class="stat">Pesanan baru<strong id="newCount">0</strong><small>Perlu ditindaklanjuti</small></div><div class="stat">Pelanggan<strong id="custCount">0</strong><small>Nama unik</small></div><div class="stat">Selesai<strong id="doneCount">0</strong><small>Pesanan selesai</small></div></div><div class="panel"><div class="panelhead"><h2>Pesanan terbaru</h2><button class="btn light" data-goto="orders">Lihat semua</button></div><div class="tablewrap"><table><thead><tr><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div></div></section>
+<div class="notice" id="connectionNotice"><b>Status database:</b> Menghubungkan ke Supabase… Jika konfigurasi belum diisi, dashboard tidak dapat memuat data.</div>
+<section class="view active" id="overview"><div class="head"><div><h1>Ringkasan</h1><span class="muted">Selamat datang di panel Wira Ai Company.</span></div><button class="btn primary" id="addTop">＋ Tambah pesanan</button></div><div class="stats"><div class="stat">Total pesanan<strong id="total">0</strong><small>Semua pesanan online</small></div><div class="stat">Pesanan baru<strong id="newCount">0</strong><small>Perlu ditindaklanjuti</small></div><div class="stat">Pelanggan<strong id="custCount">0</strong><small>Nama unik</small></div><div class="stat">Selesai<strong id="doneCount">0</strong><small>Pesanan selesai</small></div></div><div class="panel"><div class="panelhead"><h2>Pesanan terbaru</h2><button class="btn light" data-goto="orders">Lihat semua</button></div><div class="tablewrap"><table><thead><tr><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div></div></section>
 <section class="view" id="orders"><div class="head"><div><h1>Pesanan</h1><span class="muted">Catat dan perbarui status pesanan.</span></div><button class="btn primary" id="add">＋ Tambah pesanan</button></div><div class="panel"><div class="panelhead"><h2>Daftar pesanan</h2><div class="tools"><input id="search" placeholder="Cari pelanggan/layanan"><select id="filter"><option value="">Semua status</option><option>Baru</option><option>Dikerjakan</option><option>Selesai</option></select></div></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
-<section class="view" id="customers"><div class="head"><div><h1>Pelanggan</h1><span class="muted">Pelanggan dari pesanan demo.</span></div></div><div class="panel"><div class="panelhead"><h2>Daftar pelanggan</h2><input id="csearch" placeholder="Cari pelanggan"></div><div class="tablewrap"><table><thead><tr><th>Nama</th><th>WhatsApp</th><th>Jumlah pesanan</th></tr></thead><tbody id="crows"></tbody></table></div></div></section>
-<section class="view" id="transactions"><div class="head"><div><h1>Transaksi</h1><span class="muted">Pesanan yang ditandai selesai.</span></div></div><div class="panel"><div class="panelhead"><h2>Catatan transaksi demo</h2></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Layanan</th><th>Nilai (Rp)</th></tr></thead><tbody id="trows"></tbody></table></div></div></section>
+<section class="view" id="customers"><div class="head"><div><h1>Pelanggan</h1><span class="muted">Pelanggan dirangkum dari pesanan online.</span></div></div><div class="panel"><div class="panelhead"><h2>Daftar pelanggan</h2><input id="csearch" placeholder="Cari pelanggan"></div><div class="tablewrap"><table><thead><tr><th>Nama</th><th>WhatsApp</th><th>Jumlah pesanan</th></tr></thead><tbody id="crows"></tbody></table></div></div></section>
+<section class="view" id="transactions"><div class="head"><div><h1>Transaksi</h1><span class="muted">Pesanan yang berstatus selesai.</span></div></div><div class="panel"><div class="panelhead"><h2>Catatan transaksi</h2></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Pelanggan</th><th>Layanan</th><th>Nilai (Rp)</th></tr></thead><tbody id="trows"></tbody></table></div></div></section>
 </div></main></div>
 <div class="modalbg" id="modal"><div class="modal"><h2>Tambah pesanan</h2><form id="form"><div class="field"><label>Nama pelanggan *</label><input id="name" required maxlength="80"></div><div class="field"><label>Nomor WhatsApp</label><input id="phone" maxlength="25"></div><div class="field"><label>Layanan *</label><select id="service" required><option value="">Pilih layanan</option><option>Pembuatan Website</option><option>Aplikasi Android</option><option>Pengembangan Digital</option><option>Layanan Custom</option></select></div><div class="field"><label>Nilai perkiraan (Rp)</label><input id="value" type="number" min="0" step="1000"></div><div class="field"><label>Status</label><select id="status"><option>Baru</option><option>Dikerjakan</option><option>Selesai</option></select></div><div class="modalfoot"><button type="button" class="btn light" id="cancel">Batal</button><button class="btn primary">Simpan</button></div></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const KEY='wira_admin_demo_v1';let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}if(!Array.isArray(data))data=[];
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),save=()=>localStorage.setItem(KEY,JSON.stringify(data));
-function render(){let unique=[...new Map(data.map(x=>[x.phone||x.name.toLowerCase(),x])).values()];$('total').textContent=data.length;$('newCount').textContent=data.filter(x=>x.status==='Baru').length;$('custCount').textContent=unique.length;$('doneCount').textContent=data.filter(x=>x.status==='Selesai').length;
-let row=x=>`<span class="status ${x.status}">${x.status}</span>`;
-$('recent').innerHTML=data.slice().reverse().slice(0,5).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.service)}</td><td>${esc(x.date)}</td><td>${row(x)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada pesanan. Tekan Tambah pesanan untuk mencoba.</td></tr>';
-let q=$('search').value.toLowerCase(),f=$('filter').value,found=data.filter(x=>(x.name+' '+x.service+' '+x.id).toLowerCase().includes(q)&&(!f||x.status===f));
-$('rows').innerHTML=found.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}<br>${esc(x.phone)}</td><td>${esc(x.service)}</td><td>${esc(x.date)}</td><td><select onchange="setStatus('${x.id}',this.value)"><option ${x.status==='Baru'?'selected':''}>Baru</option><option ${x.status==='Dikerjakan'?'selected':''}>Dikerjakan</option><option ${x.status==='Selesai'?'selected':''}>Selesai</option></select></td><td><button class="btn danger" onclick="delOrder('${x.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Tidak ada pesanan.</td></tr>';
-let cq=$('csearch').value.toLowerCase();$('crows').innerHTML=unique.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(cq)).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone||'—')}</td><td>${data.filter(y=>(y.phone||y.name.toLowerCase())===(x.phone||x.name.toLowerCase())).length}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Belum ada pelanggan.</td></tr>';
-$('trows').innerHTML=data.filter(x=>x.status==='Selesai').map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.service)}</td><td>${Number(x.value||0).toLocaleString('id-ID')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada transaksi selesai.</td></tr>'}
-window.setStatus=(id,s)=>{let x=data.find(y=>y.id===id);if(x){x.status=s;save();render()}};window.delOrder=id=>{if(confirm('Hapus pesanan demo ini?')){data=data.filter(x=>x.id!==id);save();render()}};
-function view(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));$('title').textContent=({overview:'Ringkasan',orders:'Pesanan',customers:'Pelanggan',transactions:'Transaksi'})[id]}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>view(b.dataset.goto));
-function open(){ $('modal').classList.add('show') }function close(){ $('modal').classList.remove('show') }
-$('enter').onclick=()=>{$('who').textContent=($('adminInput').value.trim()||'Admin')+'　●';$('login').style.display='none'};
-$('add').onclick=open;$('addTop').onclick=open;$('cancel').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};
-$('form').onsubmit=e=>{e.preventDefault();data.push({id:'WAC-'+Date.now().toString().slice(-7),name:$('name').value.trim(),phone:$('phone').value.trim(),service:$('service').value,value:Number($('value').value||0),status:$('status').value,date:new Date().toLocaleDateString('id-ID')});save();render();e.target.reset();close()};
-['search','filter','csearch'].forEach(id=>$(id).addEventListener(id==='filter'?'change':'input',render));render();
+/*
+  SETUP: ganti dua nilai di bawah dari Supabase > Project Settings > API.
+  Gunakan Project URL dan publishable key (sb_publishable_...).
+  JANGAN pernah memasukkan secret/service_role key ke file website.
+*/
+const SUPABASE_URL = "https://kulkjfxdbflyesathbqq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xh3ldTxxDihCceCadXgQTQ__Q0u0BCd";
+const $ = id => document.getElementById(id);
+let client = null, data = [], currentUser = null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rupiah = n => Number(n||0).toLocaleString('id-ID');
+function setNotice(message, good=false){
+  $('connectionNotice').innerHTML = '<b>Status database:</b> ' + esc(message);
+  $('connectionNotice').style.background = good ? '#ecfdf5' : '#fff7ed';
+  $('connectionNotice').style.color = good ? '#166534' : '#9a3412';
+  $('connectionNotice').style.borderColor = good ? '#bbf7d0' : '#fed7aa';
+}
+function statusHtml(s){return `<span class="status ${esc(s)}">${esc(s)}</span>`}
+function showView(id){
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));
+  $('title').textContent=({overview:'Ringkasan',orders:'Pesanan',customers:'Pelanggan',transactions:'Transaksi'})[id]||'Dashboard';
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showView(b.dataset.goto));
+function openModal(){$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+$('add').onclick=openModal;$('addTop').onclick=openModal;$('cancel').onclick=closeModal;
+$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+async function refreshData(){
+  if(!client) return;
+  const {data: rows,error}=await client.from('orders')
+    .select('id,order_code,customer_name,customer_phone,service_name,estimated_value,status,created_at')
+    .order('created_at',{ascending:false});
+  if(error){setNotice('Gagal memuat data: '+error.message);return}
+  data=rows||[];
+  render();
+  setNotice('Terhubung. Data pesanan tersimpan online di Supabase.',true);
+}
+function render(){
+  const customersMap=new Map();
+  data.forEach(o=>{
+    const key=o.customer_phone || o.customer_name.toLowerCase();
+    if(!customersMap.has(key)) customersMap.set(key,{name:o.customer_name,phone:o.customer_phone,count:0,lastService:o.service_name});
+    const c=customersMap.get(key);c.count++;
+  });
+  const customers=[...customersMap.values()];
+  $('total').textContent=data.length;
+  $('newCount').textContent=data.filter(x=>x.status==='Baru').length;
+  $('custCount').textContent=customers.length;
+  $('doneCount').textContent=data.filter(x=>x.status==='Selesai').length;
+  const date=x=>new Date(x.created_at).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+  $('recent').innerHTML=data.slice(0,5).map(x=>`<tr><td>${esc(x.customer_name)}</td><td>${esc(x.service_name)}</td><td>${date(x)}</td><td>${statusHtml(x.status)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada pesanan di database.</td></tr>';
+  const q=$('search').value.toLowerCase(),f=$('filter').value;
+  const found=data.filter(x=>(x.customer_name+' '+x.service_name+' '+x.order_code).toLowerCase().includes(q)&&(!f||x.status===f));
+  $('rows').innerHTML=found.map(x=>`<tr><td>${esc(x.order_code)}</td><td>${esc(x.customer_name)}<br>${esc(x.customer_phone||'—')}</td><td>${esc(x.service_name)}</td><td>${date(x)}</td><td><select aria-label="Status pesanan" onchange="window.updateStatus('${x.id}',this.value)"><option ${x.status==='Baru'?'selected':''}>Baru</option><option ${x.status==='Dikerjakan'?'selected':''}>Dikerjakan</option><option ${x.status==='Selesai'?'selected':''}>Selesai</option></select></td><td><button class="btn danger" onclick="window.deleteOrder('${x.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Tidak ada pesanan.</td></tr>';
+  const cq=$('csearch').value.toLowerCase();
+  $('crows').innerHTML=customers.filter(x=>(x.name+' '+(x.phone||'')).toLowerCase().includes(cq)).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone||'—')}</td><td>${x.count}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Belum ada pelanggan.</td></tr>';
+  $('trows').innerHTML=data.filter(x=>x.status==='Selesai').map(x=>`<tr><td>${esc(x.order_code)}</td><td>${esc(x.customer_name)}</td><td>${esc(x.service_name)}</td><td>${rupiah(x.estimated_value)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada transaksi selesai.</td></tr>';
+}
+window.updateStatus=async(id,status)=>{
+  const {error}=await client.from('orders').update({status}).eq('id',id);
+  if(error){alert('Gagal memperbarui status: '+error.message);return}
+  await refreshData();
+};
+window.deleteOrder=async(id)=>{
+  if(!confirm('Hapus pesanan ini dari database online?'))return;
+  const {error}=await client.from('orders').delete().eq('id',id);
+  if(error){alert('Gagal menghapus: '+error.message);return}
+  await refreshData();
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const payload={
+    customer_name:$('name').value.trim(),
+    customer_phone:$('phone').value.trim()||null,
+    service_name:$('service').value,
+    estimated_value:Number($('value').value||0),
+    status:$('status').value
+  };
+  const {error}=await client.from('orders').insert(payload);
+  if(error){alert('Pesanan gagal disimpan: '+error.message);return}
+  e.target.reset();closeModal();await refreshData();
+};
+['search','filter','csearch'].forEach(id=>$(id).addEventListener(id==='filter'?'change':'input',render));
+$('enter').onclick=async()=>{
+  $('loginError').textContent='';
+  if(!client){$('loginError').textContent='Konfigurasi Supabase belum diisi pada file admin.';return}
+  const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+  if(!email||!password){$('loginError').textContent='Isi email dan password admin.';return}
+  $('enter').disabled=true;$('enter').textContent='Memeriksa…';
+  const {data:authData,error}=await client.auth.signInWithPassword({email,password});
+  $('enter').disabled=false;$('enter').textContent='Login';
+  if(error){$('loginError').textContent='Login gagal: '+error.message;return}
+  currentUser=authData.user;
+  const {data:allowed,error:roleError}=await client.rpc('is_current_user_admin');
+  if(roleError||allowed!==true){
+    await client.auth.signOut();
+    $('loginError').textContent='Akun berhasil login tetapi belum terdaftar sebagai admin. Daftarkan UUID akun di tabel admin_users.';
+    return;
+  }
+  $('who').textContent=(currentUser.email||'Admin')+'　●';
+  $('login').style.display='none';
+  await refreshData();
+};
+async function init(){
+  if(SUPABASE_URL.includes('TEMPEL_')||SUPABASE_PUBLISHABLE_KEY.includes('TEMPEL_')){
+    setNotice('Konfigurasi belum diisi. Lengkapi URL dan publishable key Supabase di file admin.html.');
+    $('loginError').textContent='Konfigurasi Supabase belum diisi.';
+    return;
+  }
+  if(!window.supabase){setNotice('Library Supabase gagal dimuat. Periksa koneksi internet/CDN.');return}
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data:{session}}=await client.auth.getSession();
+  if(session){
+    currentUser=session.user;
+    const {data:allowed}=await client.rpc('is_current_user_admin');
+    if(allowed===true){$('who').textContent=currentUser.email+'　●';$('login').style.display='none';await refreshData()}
+    else await client.auth.signOut();
+  }
+}
+init();
 </script></body></html>
