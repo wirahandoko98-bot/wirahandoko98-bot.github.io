@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wira Ai Company - Jasa pembuatan website profesional dan aplikasi Android.">
+  <meta name="theme-color" content="#081426">
+  <title>Wira Ai Company | Website & Aplikasi</title>
+  <style>
+    :root{--navy:#081426;--blue:#2563eb;--cyan:#38bdf8;--ink:#102033;--muted:#64748b;--light:#f5f8fc;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6}
+    a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+    header{background:rgba(8,20,38,.96);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #20334c}
+    nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.2px;font-size:1.08rem}.brand span{color:var(--cyan)}
+    .navlinks{display:flex;gap:24px;align-items:center;font-size:.94rem;color:#dbeafe}.navlinks a:hover{color:var(--cyan)}
+    .menu{display:none;background:none;border:1px solid #496078;color:#fff;border-radius:9px;padding:8px 11px;font-size:1.1rem}
+    .hero{background:radial-gradient(circle at 80% 15%,#174b8b 0,transparent 32%),linear-gradient(135deg,#081426,#102c50 65%,#123d70);color:#fff;padding:100px 0 92px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}.eyebrow{display:inline-block;color:#bae6fd;background:#0c3760;border:1px solid #2563a5;padding:7px 13px;border-radius:99px;font-size:.83rem;font-weight:700}
+    h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.08;letter-spacing:-1.8px;margin:20px 0}.hero p{font-size:1.12rem;color:#d7e6f7;max-width:620px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 20px;border-radius:11px;font-weight:750;transition:.2s}.btn-primary{background:var(--cyan);color:#06213a}.btn-primary:hover{background:#7dd3fc;transform:translateY(-2px)}.btn-outline{border:1px solid #91b4d8;color:#fff}.btn-outline:hover{background:#ffffff14}
+    .hero-card{background:linear-gradient(145deg,#ffffff19,#ffffff08);border:1px solid #ffffff30;border-radius:24px;padding:30px;box-shadow:0 25px 70px #0003}.hero-card .symbol{font-size:3.3rem}.hero-card h3{font-size:1.45rem;margin:10px 0}.hero-card p{font-size:.98rem;margin:0;color:#c8d9eb}.hero-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.hero-points div{background:#ffffff12;border-radius:12px;padding:13px;font-size:.9rem}
+    section{padding:78px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.section-head .tag{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem}.section-head h2{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.15;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.service,.price-card{background:#fff;border:1px solid #e3eaf3;border-radius:18px;padding:25px;box-shadow:0 8px 28px #0c23400a}.service .icon{width:48px;height:48px;border-radius:14px;background:#eaf4ff;display:grid;place-items:center;font-size:1.45rem}.service h3{margin:17px 0 7px}.service p{color:var(--muted);margin:0;font-size:.95rem}
+    .pricing{background:var(--light)}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.price-card{display:flex;flex-direction:column}.price-card.featured{border:2px solid var(--blue);box-shadow:0 15px 38px #2563eb18}.price-card .plan{font-weight:800;color:var(--blue);font-size:.85rem;text-transform:uppercase;letter-spacing:1px}.price-card h3{font-size:1.45rem;margin:8px 0}.price-card .price{font-size:1.05rem;font-weight:800;margin-bottom:16px}.price-card p{color:var(--muted);font-size:.93rem}.price-card ul{padding-left:19px;color:#42536a;font-size:.94rem;flex:1}.price-card li{margin:8px 0}.price-card .btn{margin-top:15px}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{padding:20px;border-left:3px solid var(--cyan);background:#f7fbff;border-radius:0 14px 14px 0}.step b{color:var(--blue);font-size:.85rem}.step h3{margin:7px 0}.step p{color:var(--muted);font-size:.9rem;margin:0}
+    .cta{background:linear-gradient(120deg,#0b1c34,#164d86);color:#fff;text-align:center;padding:72px 0}.cta h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 12px}.cta p{color:#d5e7fb;max-width:620px;margin:0 auto 24px}
+    footer{background:#06101e;color:#c5d2e2;padding:30px 0}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.9rem}.muted{color:#93a8bf}
+    .wa-float{position:fixed;right:20px;bottom:20px;background:#16a34a;color:white;padding:13px 17px;border-radius:99px;font-weight:800;box-shadow:0 8px 25px #0003;z-index:20}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero{padding:75px 0}.services,.price-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.menu{display:block}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:#081426;padding:18px 4%;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.services,.price-grid,.process-grid{grid-template-columns:1fr}.hero-points{grid-template-columns:1fr 1fr}section{padding:60px 0}.wa-float{right:12px;bottom:12px;font-size:.88rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">WIRA <span>AI</span> COMPANY</a>
+      <button class="menu" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Beranda</a><a href="#layanan">Layanan</a><a href="#paket">Paket Harga</a><a href="#proses">Proses</a><a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">SOLUSI DIGITAL UNTUK BISNIS ANDA</span>
+        <h1>Bangun Bisnis Lebih Maju di Dunia Digital.</h1>
+        <p>Wira Ai Company membantu bisnis, usaha, dan personal membangun website profesional serta aplikasi Android dengan tampilan modern dan mudah digunakan.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/628217455883?text=Halo%20Wira%20Ai%20Company,%20saya%20ingin%20konsultasi%20layanan." target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+          <a class="btn btn-outline" href="#layanan">Lihat Layanan</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="symbol">✦</div>
+        <h3>Ide Anda, Solusi Digital Kami.</h3>
+        <p>Mulai dari konsep, desain, hingga website siap dipublikasikan. Kami siap membantu kebutuhan digital Anda.</p>
+        <div class="hero-points"><div>✧ Website modern</div><div>✧ Desain responsif</div><div>✧ Konsultasi mudah</div><div>✧ Dukungan personal</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan">
+    <div class="wrap">
+      <div class="section-head"><span class="tag">Layanan Kami</span><h2>Solusi Digital untuk Kebutuhan Anda</h2><p>Pilih layanan yang sesuai dengan tujuan bisnis atau proyek Anda.</p></div>
+      <div class="services">
+        <article class="service"><div class="icon">🌐</div><h3>Pembuatan Website</h3><p>Website profil perusahaan, bisnis, portofolio, landing page, dan katalog produk dengan desain responsif.</p></article>
+        <article class="service"><div class="icon">📱</div><h3>Aplikasi Android</h3><p>Perencanaan dan pembuatan aplikasi Android sesuai kebutuhan serta alur kerja bisnis Anda.</p></article>
+        <article class="service"><div class="icon">⚙️</div><h3>Pengembangan Digital</h3><p>Konsultasi fitur, pembaruan tampilan, dan pengembangan solusi digital untuk mendukung usaha.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="paket">
+    <div class="wrap">
+      <div class="section-head"><span class="tag">Paket Layanan</span><h2>Pilih Paket yang Tepat</h2><p>Ruang lingkup dan biaya akhir disesuaikan dengan kebutuhan proyek. Hubungi kami untuk mendapatkan penawaran.</p></div>
+      <div class="price-grid">
+        <article class="price-card"><span class="plan">Paket 01</span><h3>Starter</h3><div class="price">Harga: konsultasi</div><p>Untuk personal atau usaha yang ingin mulai tampil online.</p><ul><li>Website satu halaman</li><li>Informasi bisnis dan layanan</li><li>Tombol WhatsApp</li><li>Tampilan ramah HP</li></ul><a class="btn btn-outline" style="color:#1d4ed8;border-color:#93b4e8" href="https://wa.me/628217455883?text=Saya%20tertarik%20Paket%20Starter." target="_blank" rel="noopener">Tanya Paket</a></article>
+        <article class="price-card featured"><span class="plan">Paket 02 · Populer</span><h3>Business</h3><div class="price">Harga: konsultasi</div><p>Untuk bisnis yang membutuhkan informasi lebih lengkap.</p><ul><li>Beberapa halaman website</li><li>Profil, layanan, dan kontak</li><li>Galeri atau katalog</li><li>Desain responsif</li><li>Integrasi WhatsApp</li></ul><a class="btn btn-primary" href="https://wa.me/628217455883?text=Saya%20tertarik%20Paket%20Business." target="_blank" rel="noopener">Tanya Paket</a></article>
+        <article class="price-card"><span class="plan">Paket 03</span><h3>Custom</h3><div class="price">Harga: sesuai kebutuhan</div><p>Untuk proyek dengan fitur dan alur khusus.</p><ul><li>Perencanaan fitur khusus</li><li>Website atau aplikasi</li><li>Konsultasi kebutuhan sistem</li><li>Penawaran berdasarkan proyek</li></ul><a class="btn btn-outline" style="color:#1d4ed8;border-color:#93b4e8" href="https://wa.me/628217455883?text=Saya%20ingin%20konsultasi%20Paket%20Custom." target="_blank" rel="noopener">Diskusikan Proyek</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proses">
+    <div class="wrap">
+      <div class="section-head"><span class="tag">Cara Kerja</span><h2>Mulai Proyek dengan Mudah</h2><p>Alur kerja sederhana agar kebutuhan Anda dapat dipahami sejak awal.</p></div>
+      <div class="process-grid">
+        <div class="step"><b>LANGKAH 01</b><h3>Konsultasi</h3><p>Ceritakan ide, tujuan, dan kebutuhan proyek Anda.</p></div>
+        <div class="step"><b>LANGKAH 02</b><h3>Perencanaan</h3><p>Tentukan fitur, desain, ruang lingkup, dan penawaran.</p></div>
+        <div class="step"><b>LANGKAH 03</b><h3>Pengerjaan</h3><p>Proyek dikerjakan berdasarkan kesepakatan.</p></div>
+        <div class="step"><b>LANGKAH 04</b><h3>Serah Terima</h3><p>Hasil diperiksa dan diserahkan sesuai kesepakatan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="kontak">
+    <div class="wrap">
+      <h2>Siap Membuat Ide Anda Menjadi Nyata?</h2>
+      <p>Hubungi Wira Ai Company untuk konsultasi pembuatan website atau aplikasi yang sesuai dengan kebutuhan Anda.</p>
+      <a class="btn btn-primary" href="https://wa.me/628217455883?text=Halo%20Wira%20Ai%20Company,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener">Hubungi WhatsApp</a>
+      <p style="margin:18px auto 0;font-size:.95rem">WhatsApp: 0821-7455-883</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-row"><div><strong>WIRA AI COMPANY</strong><div class="muted">Solusi Website & Aplikasi Digital</div></div><div class="muted">© <span id="year"></span> Wira Ai Company. Hak cipta dilindungi.</div></div></footer>
+<a class="wa-float" href="https://wa.me/628217455883?text=Halo%20Wira%20Ai%20Company" target="_blank" rel="noopener">WhatsApp ↗</a>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
