@@ -16,11 +16,6 @@
 <div class="modalbg" id="modal"><div class="modal"><h2>Tambah pesanan</h2><form id="form"><div class="field"><label>Nama pelanggan *</label><input id="name" required maxlength="80"></div><div class="field"><label>Nomor WhatsApp</label><input id="phone" maxlength="25"></div><div class="field"><label>Layanan *</label><select id="service" required><option value="">Pilih layanan</option><option>Pembuatan Website</option><option>Aplikasi Android</option><option>Pengembangan Digital</option><option>Layanan Custom</option></select></div><div class="field"><label>Nilai perkiraan (Rp)</label><input id="value" type="number" min="0" step="1000"></div><div class="field"><label>Status</label><select id="status"><option>Baru</option><option>Dikerjakan</option><option>Selesai</option></select></div><div class="modalfoot"><button type="button" class="btn light" id="cancel">Batal</button><button class="btn primary">Simpan</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  SETUP: ganti dua nilai di bawah dari Supabase > Project Settings > API.
-  Gunakan Project URL dan publishable key (sb_publishable_...).
-  JANGAN pernah memasukkan secret/service_role key ke file website.
-*/
 const SUPABASE_URL = "https://kulkjfxdbflyesathbqq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xh3ldTxxDihCceCadXgQTQ__Q0u0BCd";
 const $ = id => document.getElementById(id);
